@@ -3,9 +3,9 @@
 
 #define MAX 7
 
-void showListaCidades()
+void showCidades()
 {
-  printf("0 - Porto Alegre\n");
+  printf("\n0 - Porto Alegre\n");
   printf("1 - Sao Paulo\n");
   printf("2 - Rio de Janeiro\n");
   printf("3 - Vitoria\n");
@@ -36,7 +36,6 @@ int solicitarCidade(char *mensagem)
   int entrada = 0;
   do
   {
-    showListaCidades();
     printf("%s", mensagem);
     scanf("%d", &entrada);
   } while (entrada < 0 || entrada > 6);
@@ -123,6 +122,7 @@ int main()
   {
     resetarArray(rota, MAX + 1, -1);
     resetarArray(visitados, MAX, 0);
+    showCidades();
     origem = solicitarCidade("Digite o numero da cidade origem: ");
     destino = solicitarCidade("Digite o numero da cidade destino: ");
 
@@ -130,12 +130,12 @@ int main()
     bool temRota = calcularRota(adjacencias, origem, destino, visitados, MAX, rota, 0);
     if (temRota)
     {
-      printf("\nExite rota entre '%s' e '%s'!\n", cidades[origem], cidades[destino]);
+      printf("\nExite rota entre '%s' e '%s'\n", cidades[origem], cidades[destino]);
       showRota(rota, cidades);
     }
     else
     {
-      printf("\nNAO exite rota entre '%s' e '%s'!\n", cidades[origem], cidades[destino]);
+      printf("\nNAO exite rota entre '%s' e '%s'\n", cidades[origem], cidades[destino]);
     }
 
     printf("\nDeseja continuar? (s/n): ");
